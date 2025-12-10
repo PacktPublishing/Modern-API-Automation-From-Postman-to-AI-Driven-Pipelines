@@ -1,0 +1,15 @@
+🔹 Prompt from Prompt
+Purpose: Create a clear and effective prompt for analyzing noisy Chrome HAR files using AI.
+This helps filter out irrelevant asset noise and generate a focused QA-style report with key findings.
+
+Prompt:
+You are a QA and automation expert.
+Write a clear and effective prompt that I can use to analyze a noisy Chrome HAR file,
+filter out asset noise, and produce a concise QA report with key findings.
+
+🔹 Get Data from HAR
+Purpose: Extract only the most relevant requests from a HAR file to focus your QA analysis on what truly matters.
+
+Prompt:
+From this HAR file, give me a table of only the most important requests
+I should pay attention to as a QA.

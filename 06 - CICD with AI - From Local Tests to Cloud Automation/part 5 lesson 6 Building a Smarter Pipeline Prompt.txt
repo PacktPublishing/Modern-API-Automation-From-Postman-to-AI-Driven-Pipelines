@@ -1,0 +1,13 @@
+You are given the following GitHub Actions YAML workflow.
+Do not change or remove any existing lines, indentation, or steps.
+Only ADD the necessary configuration to make it load an environment file (tests/env.json)
+and use a GitHub Secret named NASA_API_KEY passed as "secret_key" when running Newman.
+
+Rules:
+1. Keep the same structure, names, and formatting.
+2. Modify only the "Run Postman tests" step to include:
+   - The environment file (tests/env.json)
+   - The secret key passed as an environment variable
+3. Do NOT rename any job, step, or key.
+4. Show only the updated YAML — no explanations, no extra commentary.
+5. The YAML must remain valid and production-ready.

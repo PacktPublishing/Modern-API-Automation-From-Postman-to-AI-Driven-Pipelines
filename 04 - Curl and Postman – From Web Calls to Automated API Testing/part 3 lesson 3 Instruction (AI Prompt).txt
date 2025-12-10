@@ -1,0 +1,25 @@
+🔹 Clean the cURL
+
+1. Purpose: Understand what the request actually sends.
+
+Please explain in simple terms what I’m sending to the server, including the URL, the parameters, and the most important headers. Which parts are essential and which are just browser noise?
+
+
+🔹 Response Explanation
+
+2. Purpose: Understand what the API returned.
+
+Now here is the JSON response from NASA. Please explain in plain English what each field means, and give me a short summary of what this data represents.
+
+🔹 Create New Request
+
+3. Purpose: Generate a clean working cURL command.
+
+Please create a cURL command for NASA’s APOD API.  
+The endpoint is https://api.nasa.gov/planetary/apod.  
+Use the parameters:  
+- start_date=2025-09-01  
+- end_date=2025-09-05  
+- api_key=DEMO_KEY  
+
+Make it clean and minimal, without extra headers.

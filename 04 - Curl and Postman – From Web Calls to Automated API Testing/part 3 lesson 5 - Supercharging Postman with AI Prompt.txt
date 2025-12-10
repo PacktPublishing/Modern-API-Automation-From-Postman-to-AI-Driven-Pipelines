@@ -1,0 +1,17 @@
+🔹 JSON to Table
+Purpose: Convert the JSON response into a clear, readable table.
+
+Prompt:
+Turn this JSON response into a table with columns for title, date, and URL
+
+🔹 Add Logging + DataFrame Output
+Purpose: Add logging and return the results as a DataFrame for easier reading and analysis.
+
+Prompt:
+Add logging and return the results as a table (DataFrame) so it’s easier to read.
+
+🔹 Explain Like I’m 10
+Purpose: Simplify the API response explanation so that anyone can understand it easily.
+
+Prompt:
+Explain this API response in plain English, as if you were talking to a 10-year-old.

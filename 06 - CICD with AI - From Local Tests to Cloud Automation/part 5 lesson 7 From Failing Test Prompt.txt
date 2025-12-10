@@ -1,0 +1,58 @@
+
+
+
+
+You are an expert in GitHub Actions YAML.
+I’ll provide an existing workflow file that runs Postman tests.
+**Do not delete, rename, or reorder any lines.**
+Only make the following precise edits and additions:
+
+1. In the step named **“Run Postman tests”**, add:
+
+   ```yaml
+   continue-on-error: true
+   ```
+
+   directly under the step name (so the pipeline continues even if tests fail).
+
+2. In that same step, change the reporter export path from
+
+   ```bash
+   --reporter-htmlextra-export report.html
+   ```
+
+   to
+
+   ```bash
+   --reporter-htmlextra-export reports/index.html
+   ```
+
+   (so the report will be saved inside the `reports` folder).
+
+3. For every step that uploads artifacts (like “Upload HTML report” and “Upload Newman log”),
+   add:
+
+   ```yaml
+   if: always()
+   ```
+
+   so these steps always run, even when tests fail.
+
+4. **At the very end of the file**, append these new steps (without removing anything):
+
+   ```yaml
+   - name: Deploy report to GitHub Pages
+     if: always()
+     uses: peaceiris/actions-gh-pages@v3
+     with:
+       github_token: ${{ secrets.GITHUB_TOKEN }}
+       publish_dir: ./reports
+
+   - name: Fail pipeline if Newman failed
+     if: steps.newman.outcome == 'failure'
+     run: exit 1
+   ```
+
+5. Keep indentation, spacing, and all existing environment variables exactly as they are.
+   Do **not** modify or remove any other lines.
+

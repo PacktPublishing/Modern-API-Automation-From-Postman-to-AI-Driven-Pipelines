@@ -1,0 +1,32 @@
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response time is less than 800ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(800);
+});
+
+pm.test("API status is success", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData.status).to.eql("success");
+});
+
+pm.test("All URLs contain the word 'dog'", function () {
+    const jsonData = pm.response.json();
+    jsonData.message.forEach(url => {
+        pm.expect(url).to.include("dog");
+    });
+});
+
+pm.test("Exactly 5 image URLs are returned", function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData.message.length).to.eql(5);
+});
+
+pm.test("All items in message are valid URLs", function () {
+    const jsonData = pm.response.json();
+    const urlRegex = /^https?:\/\/.+\..+/;
+    jsonData.message.forEach(url => {
+        pm.expect(url).to.match(urlRegex);
+    });
+});

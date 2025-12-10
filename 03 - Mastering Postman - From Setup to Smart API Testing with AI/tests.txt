@@ -1,0 +1,13 @@
+pm.test("Status code is 200", function () {
+    pm.expect(pm.response.code).to.equal(200);
+});
+
+const jsonData = pm.response.json();
+
+pm.test("Response has message key", function () {
+    pm.expect(jsonData).to.have.property("message");
+});
+
+pm.test("Response has status key", function () {
+    pm.expect(jsonData).to.have.property("status");
+});

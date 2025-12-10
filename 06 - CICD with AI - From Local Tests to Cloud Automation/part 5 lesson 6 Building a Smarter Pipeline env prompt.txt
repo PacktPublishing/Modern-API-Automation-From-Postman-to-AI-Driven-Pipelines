@@ -1,0 +1,5 @@
+Create a Postman environment file in JSON format named env.json.
+It should include a single variable:
+- key: nasa_base_url
+- value: https://api.nasa.gov/planetary
+Make sure it's valid Postman environment syntax with "id", "name", and "values".
